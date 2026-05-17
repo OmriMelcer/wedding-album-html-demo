@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<!--
+  Wedding Album — HTML/CSS Demo
+  ==============================
+  Static gallery with 30 real photos (6 per wedding phase).
+  Open directly in any browser — no build step needed.
+
+  CSS concepts demonstrated in style.css:
+    1.  Custom Properties (variables)
+    2.  Reset / base styles
+    3.  position: sticky  (filter bar + section headers)
+    4.  Flexbox           (filter chip row)
+    5.  Transitions       (chip toggle, lightbox open)
+    6.  backdrop-filter   (frosted-glass section headers)
+    7.  CSS Columns       (masonry-like gallery layout)
+    8.  Media Queries     (responsive breakpoints)
+    9.  :hover / :focus   (card interactions)
+    10. opacity + transform (lightbox animation)
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>אלבום החתונה — נועה ועומרי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =====================================================
+    FILTER BAR — position: sticky, Flexbox
+    Each button is a "chip". JS toggles .active on click.
+  ====================================================== -->
+  <header class="filter-bar" role="search" aria-label="סינון תמונות">
+    <div class="filter-chips">
+
+      <!-- Photographer chips -->
+      <div class="chip-group" role="group" aria-label="צלמים">
+        <button class="chip" data-filter-type="photographer" data-filter-value="abir_sultan">
+          אביר סולטן
+        </button>
+        <button class="chip" data-filter-type="photographer" data-filter-value="inbal_zeldin">
+          ענבל זלדין
+        </button>
+        <button class="chip" data-filter-type="photographer" data-filter-value="magnate_images">
+          מגנטים
+        </button>
+      </div>
+
+      <!-- Phase chips -->
+      <div class="chip-group" role="group" aria-label="שלבי האירוע">
+        <button class="chip" data-filter-type="phase" data-filter-value="prep">מתכוננים</button>
+        <button class="chip" data-filter-type="phase" data-filter-value="photoshooting">מצטלמים</button>
+        <button class="chip" data-filter-type="phase" data-filter-value="hupa">מתחתנים</button>
+        <button class="chip" data-filter-type="phase" data-filter-value="dining">אוכלים</button>
+        <button class="chip" data-filter-type="phase" data-filter-value="dancing">רוקדים</button>
+      </div>
+
+      <button class="chip-clear" id="clear-all" aria-label="נקה סינון">הצג הכל</button>
+    </div>
+  </header>
+
+
+  <!-- =====================================================
+    GALLERY — CSS Columns masonry, one section per phase
+  ====================================================== -->
+  <main id="gallery">
+
+    <p class="empty-state" id="empty-state" role="status">
+      לא נמצאו תמונות לפי הסינון הנבחר
+    </p>
+
+
+    <!-- ── PHASE: prep ── -->
+    <section class="phase-section" data-phase="prep">
+      <div class="section-header">
+        <h2 class="section-title">מתכוננים <span class="section-count">(6 תמונות)</span></h2>
+      </div>
+      <div class="masonry">
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="prep"
+          data-src="photos/full/abir_sultan_ABR50221.jpg">
+          <img src="photos/thumbs/abir_sultan_ABR50221.jpg" alt="הכנות לחתונה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="prep"
+          data-src="photos/full/abir_sultan_ABR50041.jpg">
+          <img src="photos/thumbs/abir_sultan_ABR50041.jpg" alt="הכנות לחתונה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="prep"
+          data-src="photos/full/abir_sultan_ABR59920.jpg">
+          <img src="photos/thumbs/abir_sultan_ABR59920.jpg" alt="הכנות לחתונה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="prep"
+          data-src="photos/full/abir_sultan_ABR59815.jpg">
+          <img src="photos/thumbs/abir_sultan_ABR59815.jpg" alt="הכנות לחתונה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="prep"
+          data-src="photos/full/abir_sultan_ABR59787.jpg">
+          <img src="photos/thumbs/abir_sultan_ABR59787.jpg" alt="הכנות לחתונה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="prep"
+          data-src="photos/full/abir_sultan_ABR50278.jpg">
+          <img src="photos/thumbs/abir_sultan_ABR50278.jpg" alt="הכנות לחתונה" loading="lazy">
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── PHASE: photoshooting ── -->
+    <section class="phase-section" data-phase="photoshooting">
+      <div class="section-header">
+        <h2 class="section-title">מצטלמים <span class="section-count">(6 תמונות)</span></h2>
+      </div>
+      <div class="masonry">
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="photoshooting"
+          data-src="photos/full/abir_sultan_ABR50481.jpg">
+          <img src="photos/thumbs/abir_sultan_ABR50481.jpg" alt="צילומים" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="photoshooting"
+          data-src="photos/full/abir_sultan_000015980027.jpg">
+          <img src="photos/thumbs/abir_sultan_000015980027.jpg" alt="צילומים" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="inbal_zeldin" data-phase="photoshooting"
+          data-src="photos/full/inbal_zeldin_00013.jpg">
+          <img src="photos/thumbs/inbal_zeldin_00013.jpg" alt="צילומים" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="inbal_zeldin" data-phase="photoshooting"
+          data-src="photos/full/inbal_zeldin_00037.jpg">
+          <img src="photos/thumbs/inbal_zeldin_00037.jpg" alt="צילומים" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="magnate_images" data-phase="photoshooting"
+          data-src="photos/full/magnate_images_16185256.jpg">
+          <img src="photos/thumbs/magnate_images_16185256.jpg" alt="צילומים" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="magnate_images" data-phase="photoshooting"
+          data-src="photos/full/magnate_images_16185254.jpg">
+          <img src="photos/thumbs/magnate_images_16185254.jpg" alt="צילומים" loading="lazy">
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── PHASE: hupa ── -->
+    <section class="phase-section" data-phase="hupa">
+      <div class="section-header">
+        <h2 class="section-title">מתחתנים <span class="section-count">(6 תמונות)</span></h2>
+      </div>
+      <div class="masonry">
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="hupa"
+          data-src="photos/full/abir_sultan_ABR50996.jpg">
+          <img src="photos/thumbs/abir_sultan_ABR50996.jpg" alt="חופה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="hupa"
+          data-src="photos/full/abir_sultan_AB_30478.jpg">
+          <img src="photos/thumbs/abir_sultan_AB_30478.jpg" alt="חופה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="inbal_zeldin" data-phase="hupa"
+          data-src="photos/full/inbal_zeldin_00200.jpg">
+          <img src="photos/thumbs/inbal_zeldin_00200.jpg" alt="חופה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="inbal_zeldin" data-phase="hupa"
+          data-src="photos/full/inbal_zeldin_00175.jpg">
+          <img src="photos/thumbs/inbal_zeldin_00175.jpg" alt="חופה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="magnate_images" data-phase="hupa"
+          data-src="photos/full/magnate_images_618A4000.jpg">
+          <img src="photos/thumbs/magnate_images_618A4000.jpg" alt="חופה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="magnate_images" data-phase="hupa"
+          data-src="photos/full/magnate_images_618A4039.jpg">
+          <img src="photos/thumbs/magnate_images_618A4039.jpg" alt="חופה" loading="lazy">
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── PHASE: dining ── -->
+    <section class="phase-section" data-phase="dining">
+      <div class="section-header">
+        <h2 class="section-title">אוכלים <span class="section-count">(6 תמונות)</span></h2>
+      </div>
+      <div class="masonry">
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="dining"
+          data-src="photos/full/abir_sultan_ABR50525.jpg">
+          <img src="photos/thumbs/abir_sultan_ABR50525.jpg" alt="ארוחה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="dining"
+          data-src="photos/full/abir_sultan_ABR50616.jpg">
+          <img src="photos/thumbs/abir_sultan_ABR50616.jpg" alt="ארוחה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="inbal_zeldin" data-phase="dining"
+          data-src="photos/full/inbal_zeldin_00066.jpg">
+          <img src="photos/thumbs/inbal_zeldin_00066.jpg" alt="ארוחה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="inbal_zeldin" data-phase="dining"
+          data-src="photos/full/inbal_zeldin_00101.jpg">
+          <img src="photos/thumbs/inbal_zeldin_00101.jpg" alt="ארוחה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="magnate_images" data-phase="dining"
+          data-src="photos/full/magnate_images_16185392.jpg">
+          <img src="photos/thumbs/magnate_images_16185392.jpg" alt="ארוחה" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="magnate_images" data-phase="dining"
+          data-src="photos/full/magnate_images_16185724.jpg">
+          <img src="photos/thumbs/magnate_images_16185724.jpg" alt="ארוחה" loading="lazy">
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── PHASE: dancing ── -->
+    <section class="phase-section" data-phase="dancing">
+      <div class="section-header">
+        <h2 class="section-title">רוקדים <span class="section-count">(6 תמונות)</span></h2>
+      </div>
+      <div class="masonry">
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="dancing"
+          data-src="photos/full/abir_sultan_ABR53248.jpg">
+          <img src="photos/thumbs/abir_sultan_ABR53248.jpg" alt="ריקודים" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="abir_sultan" data-phase="dancing"
+          data-src="photos/full/abir_sultan_ABR51271.jpg">
+          <img src="photos/thumbs/abir_sultan_ABR51271.jpg" alt="ריקודים" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="inbal_zeldin" data-phase="dancing"
+          data-src="photos/full/inbal_zeldin_00237.jpg">
+          <img src="photos/thumbs/inbal_zeldin_00237.jpg" alt="ריקודים" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="inbal_zeldin" data-phase="dancing"
+          data-src="photos/full/inbal_zeldin_00271.jpg">
+          <img src="photos/thumbs/inbal_zeldin_00271.jpg" alt="ריקודים" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="magnate_images" data-phase="dancing"
+          data-src="photos/full/magnate_images_16186029.jpg">
+          <img src="photos/thumbs/magnate_images_16186029.jpg" alt="ריקודים" loading="lazy">
+        </div>
+
+        <div class="photo-card" tabindex="0"
+          data-photographer="magnate_images" data-phase="dancing"
+          data-src="photos/full/magnate_images_16186027.jpg">
+          <img src="photos/thumbs/magnate_images_16186027.jpg" alt="ריקודים" loading="lazy">
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+    LIGHTBOX — CSS opacity + transform transition
+  ====================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="תמונה מוגדלת">
+    <button class="lightbox-close" id="lightbox-close" aria-label="סגור">×</button>
+    <button class="lightbox-nav lightbox-next" id="lightbox-prev" aria-label="הקודם">‹</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-next" aria-label="הבא">›</button>
+    <div class="lightbox-img-wrap">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+  </div>
+
+
+  <script>
+    const activePhotographers = new Set();
+    const activePhases = new Set();
+    let lightboxPhotos = [];
+    let lightboxIndex = -1;
+
+    const allChips    = document.querySelectorAll('.chip');
+    const allCards    = document.querySelectorAll('.photo-card');
+    const allSections = document.querySelectorAll('.phase-section');
+    const clearBtn    = document.getElementById('clear-all');
+    const emptyState  = document.getElementById('empty-state');
+    const lightbox    = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    allChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const type  = chip.dataset.filterType;
+        const value = chip.dataset.filterValue;
+        const set   = type === 'photographer' ? activePhotographers : activePhases;
+        if (set.has(value)) { set.delete(value); chip.classList.remove('active'); }
+        else                { set.add(value);    chip.classList.add('active'); }
+        applyFilters();
+      });
+    });
+
+    clearBtn.addEventListener('click', () => {
+      activePhotographers.clear();
+      activePhases.clear();
+      allChips.forEach(c => c.classList.remove('active'));
+      applyFilters();
+    });
+
+    function applyFilters() {
+      const hasFilter = activePhotographers.size > 0 || activePhases.size > 0;
+      clearBtn.classList.toggle('visible', hasFilter);
+
+      let totalVisible = 0;
+      allCards.forEach(card => {
+        const ok = (activePhotographers.size === 0 || activePhotographers.has(card.dataset.photographer))
+                && (activePhases.size === 0        || activePhases.has(card.dataset.phase));
+        card.classList.toggle('hidden', !ok);
+        if (ok) totalVisible++;
+      });
+
+      allSections.forEach(section => {
+        const visible = section.querySelectorAll('.photo-card:not(.hidden)').length;
+        section.classList.toggle('hidden', visible === 0);
+      });
+
+      emptyState.classList.toggle('visible', totalVisible === 0);
+      rebuildLightboxList();
+    }
+
+    function rebuildLightboxList() {
+      lightboxPhotos = [...document.querySelectorAll('.photo-card:not(.hidden)')];
+    }
+
+    function openLightbox(index) {
+      lightboxIndex = index;
+      const card = lightboxPhotos[index];
+      lightboxImg.src = card.dataset.src;
+      lightboxImg.alt = card.querySelector('img').alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function navigate(delta) {
+      const next = (lightboxIndex + delta + lightboxPhotos.length) % lightboxPhotos.length;
+      openLightbox(next);
+    }
+
+    allCards.forEach(card => {
+      card.addEventListener('click', () => {
+        rebuildLightboxList();
+        const idx = lightboxPhotos.indexOf(card);
+        if (idx !== -1) openLightbox(idx);
+      });
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+      });
+    });
+
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-prev').addEventListener('click', () => navigate(-1));
+    document.getElementById('lightbox-next').addEventListener('click', () => navigate(+1));
+
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape')     closeLightbox();
+      if (e.key === 'ArrowRight') navigate(-1);
+      if (e.key === 'ArrowLeft')  navigate(+1);
+    });
+
+    rebuildLightboxList();
+  </script>
+
+</body>
+</html>
